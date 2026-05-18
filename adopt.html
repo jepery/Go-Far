@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adopt | Guardians of Florida Animal Rescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange:      #E86A2C;
+      --orange-dark: #C4521A;
+      --orange-light:#FDE8D8;
+      --cream:       #FDF6F0;
+      --navy:        #1E2D40;
+      --gray-dark:   #3D3D3D;
+      --gray-mid:    #6B6B6B;
+      --gray-light:  #F5F5F5;
+      --white:       #FFFFFF;
+      --border:      #E8E0D8;
+      --radius-sm:   8px;
+      --radius-md:   16px;
+      --radius-lg:   24px;
+      --shadow-sm:   0 2px 8px rgba(0,0,0,.06);
+      --shadow-md:   0 8px 24px rgba(0,0,0,.10);
+      --shadow-lg:   0 20px 60px rgba(0,0,0,.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -.2px;
+    }
+    .logo-text span {
+      font-size: 11px;
+      color: var(--gray-mid);
+      font-weight: 400;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gray-dark);
+      letter-spacing: .3px;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a.active { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background .2s, transform .15s !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; color: var(--white) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 560px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-image: url('https://github.com/jepery/Images-for-Landing-page/blob/main/A_warm,_cinematic_photo_of_202605172208.jpeg?raw=true');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(18, 28, 40, 0.82) 0%,
+        rgba(18, 28, 40, 0.65) 50%,
+        rgba(18, 28, 40, 0.25) 100%
+      );
+    }
+    .hero-paws { display: none; }
+    .hero-content {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,106,44,.2);
+      border: 1px solid rgba(232,106,44,.4);
+      color: #FFB38A;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.08;
+      max-width: 600px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #FFB38A;
+    }
+    .hero p {
+      font-size: 17px;
+      color: rgba(255,255,255,.75);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(232,106,44,.4);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,106,44,.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.1);
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,.25);
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,.18);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      flex-wrap: wrap;
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat span {
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      font-weight: 500;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 88px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--orange);
+      border-radius: 2px;
+    }
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--gray-mid);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── ABOUT ADOPTING ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-top: 0;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-card {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .about-image-card::before { display: none; }
+    .about-float-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-float-badge .icon { font-size: 28px; }
+    .about-float-badge strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .about-float-badge span {
+      font-size: 11px;
+      color: var(--gray-mid);
+      font-weight: 500;
+    }
+    .about-content { padding-right: 20px; }
+    .about-content .section-label { margin-top: 0; }
+    .about-content .section-title { margin-bottom: 20px; }
+    .about-content p {
+      font-size: 16px;
+      color: var(--gray-mid);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .highlight-quote {
+      border-left: 3px solid var(--orange);
+      padding: 16px 20px;
+      background: var(--orange-light);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 24px 0;
+    }
+    .highlight-quote p {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--navy);
+      font-style: italic;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .feature-check {
+      width: 22px;
+      height: 22px;
+      background: var(--orange-light);
+      color: var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+    .about-feature p { font-size: 15px; color: var(--gray-dark); margin: 0; line-height: 1.5; }
+
+    /* ── PROCESS ── */
+    .process-section { background: var(--cream); }
+    .process-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+    .process-header .section-label { justify-content: center; }
+    .process-header .section-label::before { display: none; }
+    .process-header .section-subtitle { margin: 0 auto; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(10% + 20px);
+      right: calc(10% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange) 0%, rgba(232,106,44,.2) 100%);
+      z-index: 0;
+    }
+    .step-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .step-number {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-mid);
+      margin-bottom: 20px;
+      transition: all .25s;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .step-card:nth-child(1) .step-number,
+    .step-card:nth-child(2) .step-number {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(232,106,44,.35);
+    }
+    .step-icon { font-size: 26px; }
+    .step-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .step-card p {
+      font-size: 13px;
+      color: var(--gray-mid);
+      line-height: 1.6;
+    }
+    .process-note {
+      text-align: center;
+      margin-top: 48px;
+      padding: 20px 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+    }
+    .process-note-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .process-note p {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .process-note strong { color: var(--gray-dark); }
+    .process-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    /* ── PETS ── */
+    .pets-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .pets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pet-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .pet-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .pet-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+    }
+    .pet-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .pet-card:hover .pet-card-img img { transform: scale(1.04); }
+    .pet-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--white);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--orange);
+      padding: 4px 10px;
+      border-radius: 50px;
+      border: 1px solid var(--orange-light);
+    }
+    .pet-card-body { padding: 20px; }
+    .pet-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .pet-details {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .pet-detail {
+      font-size: 12px;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pet-description {
+      font-size: 14px;
+      color: var(--gray-mid);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .pet-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      transition: gap .2s;
+    }
+    .pet-card-link:hover { gap: 10px; }
+    .pets-view-all {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--orange);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid var(--orange);
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .btn-outline:hover {
+      background: var(--orange);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #2E4A6A 100%);
+      padding: 88px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🐾';
+      position: absolute;
+      font-size: 320px;
+      top: -40px;
+      left: -60px;
+      opacity: .04;
+      user-select: none;
+    }
+    .cta-section::after {
+      content: '🐾';
+      position: absolute;
+      font-size: 240px;
+      bottom: -40px;
+      right: -40px;
+      opacity: .04;
+      user-select: none;
+      transform: rotate(30deg);
+    }
+    .cta-inner { position: relative; max-width: 700px; margin: 0 auto; }
+    .cta-badge {
+      display: inline-block;
+      background: rgba(232,106,44,.25);
+      color: #FFB38A;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(232,106,44,.3);
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 em { color: #FFB38A; font-style: italic; }
+    .cta-section p {
+      font-size: 17px;
+      color: rgba(255,255,255,.7);
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: var(--cream);
+      padding: 80px 24px;
+    }
+    .newsletter-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter-inner .section-label { justify-content: center; }
+    .newsletter-inner .section-label::before { display: none; }
+    .newsletter-inner h2 { margin-bottom: 12px; font-size: 36px; }
+    .newsletter-inner p {
+      font-size: 16px;
+      color: var(--gray-mid);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 18px;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      color: var(--gray-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .newsletter-form input:focus { border-color: var(--orange); }
+    .newsletter-form input::placeholder { color: #BBBBBB; }
+    .newsletter-social {
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--gray-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .newsletter-social a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .newsletter-social a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.6);
+      padding: 64px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand .logo-icon { margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 20px;
+      max-width: 280px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .social-btn:hover { background: var(--orange); }
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .footer-contact-item .icon { flex-shrink: 0; margin-top: 1px; }
+    .footer-bottom {
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-legal {
+      font-size: 12px;
+      color: rgba(255,255,255,.3);
+      line-height: 1.6;
+    }
+    .footer-legal strong { color: rgba(255,255,255,.5); }
+    .footer-tax {
+      font-size: 12px;
+      color: rgba(255,255,255,.3);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-content { padding-right: 0; }
+      .about-image-wrap { max-width: 500px; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+      .steps-grid::before { display: none; }
+      .pets-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 64px 20px; }
+      .nav-links { display: none; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .pets-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-radius: var(--radius-sm); }
+      .newsletter-form .btn-primary { border-radius: var(--radius-sm); justify-content: center; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-tax { text-align: center; }
+      .hero-stats { gap: 24px; }
+      .pets-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon">🐾</div>
+      <div class="logo-text">
+        <strong>GOFAR</strong>
+        <span>Guardians of Florida Animal Rescue</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#" class="active">Adopt</a></li>
+      <li><a href="#">Give</a></li>
+      <li><a href="#">How to Help</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#apply" class="nav-cta">Apply to Adopt</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-paws">🐾</div>
+  <div class="hero-content">
+    <div class="hero-badge">🐶 Find Your Forever Friend</div>
+    <h1>Give a Pup a<br /><em>Loving Home</em></h1>
+    <p>Every dog in our care deserves a family to call their own. Browse our adoptable pets and take the first step toward changing both of your lives.</p>
+    <div class="hero-actions">
+      <a href="#apply" class="btn-primary">Apply to Adopt ›</a>
+      <a href="#pets" class="btn-secondary">View Adoptable Pets</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <strong>500+</strong>
+        <span>Dogs Rescued</span>
+      </div>
+      <div class="hero-stat">
+        <strong>100%</strong>
+        <span>Volunteer-Run</span>
+      </div>
+      <div class="hero-stat">
+        <strong>501(c)(3)</strong>
+        <span>Nonprofit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ADOPTING ── -->
+<section>
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-wrap">
+        <div class="about-image-card">
+          <img src="https://github.com/jepery/Images-for-Landing-page/blob/main/Happy_rescue_dog_in_backyard_202605172222.jpeg?raw=true" alt="Happy rescue dog in a sunny Florida backyard" />
+        </div>
+        <div class="about-float-badge">
+          <div class="icon">❤️</div>
+          <div>
+            <strong>Forever</strong>
+            <span>Loving Homes</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Our Mission</div>
+        <h2 class="section-title">Adopting a Pet</h2>
+        <div class="highlight-quote">
+          <p>"Without adopters willing to give our pups loving, forever homes, we would be at a standstill."</p>
+        </div>
+        <p>At GOFAR, we are committed to ensuring that every rescued animal is placed in the most appropriate and loving home possible. Our adoption process is designed to create the best possible match between animals and their new families.</p>
+        <p>Our comprehensive application helps us understand your lifestyle, living situation, and expectations so we can connect you with a dog who truly fits your home.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-check">✓</div>
+            <p>Thorough screening with veterinary and personal references</p>
+          </div>
+          <div class="about-feature">
+            <div class="feature-check">✓</div>
+            <p>Dedicated coordinator assigned to guide you through the process</p>
+          </div>
+          <div class="about-feature">
+            <div class="feature-check">✓</div>
+            <p>Personalized matching to find the right fit for your family</p>
+          </div>
+          <div class="about-feature">
+            <div class="feature-check">✓</div>
+            <p>Ongoing support after your adoption is complete</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── APPLICATION PROCESS ── -->
+<section class="process-section">
+  <div class="section-inner">
+    <div class="process-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">The Application Process</h2>
+      <p class="section-subtitle">We've designed a simple, caring process to make sure every dog finds the perfect forever home.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">
+          <div class="step-icon">📋</div>
+        </div>
+        <h3>Submit Application</h3>
+        <p>Fill out our adoption application with your household details and dog preferences.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">
+          <div class="step-icon">👀</div>
+        </div>
+        <h3>Admin Review</h3>
+        <p>Our team reviews your application and assigns a dedicated adoption coordinator.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">
+          <div class="step-icon">📞</div>
+        </div>
+        <h3>Verification &amp; References</h3>
+        <p>Your coordinator verifies your information and contacts your personal and vet references.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">
+          <div class="step-icon">✅</div>
+        </div>
+        <h3>Approval Decision</h3>
+        <p>You'll receive an approval or denial decision from our adoption team.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">
+          <div class="step-icon">🏠</div>
+        </div>
+        <h3>Meet &amp; Adopt!</h3>
+        <p>Schedule your adoption appointment and welcome your new best friend home.</p>
+      </div>
+    </div>
+
+    <div class="process-note">
+      <div class="process-note-icon">🕐</div>
+      <p><strong>Please allow 1–2 business days</strong> for processing. As a fully volunteer-based organization, our dedicated team works hard to review every application with care and thoroughness.</p>
+    </div>
+
+    <div class="process-cta" id="apply">
+      <a href="https://gofar.dog/adopt" target="_blank" class="btn-primary" style="font-size:16px; padding: 16px 36px;">
+        Apply to Adopt →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ADOPTABLE PETS ── -->
+<section id="pets">
+  <div class="section-inner">
+    <div class="pets-header">
+      <div>
+        <div class="section-label">Available Now</div>
+        <h2 class="section-title">Adoptable Pets</h2>
+        <p class="section-subtitle">These loving dogs are waiting for their forever family. Could that be you?</p>
+      </div>
+      <a href="https://gofar.dog/pets" target="_blank" class="btn-outline">View All Dogs ›</a>
+    </div>
+
+    <div class="pets-grid">
+      <div class="pet-card">
+        <div class="pet-card-img">
+          <img src="https://github.com/jepery/Images-for-Landing-page/blob/main/Dog_panting_on_green_grass_202605172224.jpeg?raw=true" alt="Buddy - playful mixed breed dog" />
+          <span class="pet-tag">Available</span>
+        </div>
+        <div class="pet-card-body">
+          <div class="pet-name">Buddy</div>
+          <div class="pet-details">
+            <span class="pet-detail">🐾 Mixed Breed</span>
+            <span class="pet-detail">📅 3 yrs</span>
+            <span class="pet-detail">⚡ Active</span>
+          </div>
+          <p class="pet-description">A playful and loving boy who gets along great with other dogs and kids. Knows basic commands and loves to cuddle.</p>
+          <a href="https://gofar.dog/pets" target="_blank" class="pet-card-link">Learn More →</a>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-card-img">
+          <img src="https://github.com/jepery/Images-for-Landing-page/blob/main/Labrador_mix_lying_on_lawn_202605172226.jpeg?raw=true" alt="Bella - gentle Labrador mix" />
+          <span class="pet-tag">Available</span>
+        </div>
+        <div class="pet-card-body">
+          <div class="pet-name">Bella</div>
+          <div class="pet-details">
+            <span class="pet-detail">🐾 Lab Mix</span>
+            <span class="pet-detail">📅 2 yrs</span>
+            <span class="pet-detail">🌿 Gentle</span>
+          </div>
+          <p class="pet-description">Sweet and gentle Bella loves long walks and lazy afternoons. She does best as the only pet but adores her humans.</p>
+          <a href="https://gofar.dog/pets" target="_blank" class="pet-card-link">Learn More →</a>
+        </div>
+      </div>
+      <div class="pet-card">
+        <div class="pet-card-img">
+          <img src="https://github.com/jepery/Images-for-Landing-page/blob/main/Older_German_Shepherd_on_porch_202605172227.jpeg?raw=true" alt="Max - calm German Shepherd mix" />
+          <span class="pet-tag">Available</span>
+        </div>
+        <div class="pet-card-body">
+          <div class="pet-name">Max</div>
+          <div class="pet-details">
+            <span class="pet-detail">🐾 Shepherd Mix</span>
+            <span class="pet-detail">📅 5 yrs</span>
+            <span class="pet-detail">🏡 Calm</span>
+          </div>
+          <p class="pet-description">Calm and loyal Max is the perfect companion for a quieter home. He's fully house-trained and loves gentle play.</p>
+          <a href="https://gofar.dog/pets" target="_blank" class="pet-card-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pets-view-all">
+      <a href="https://gofar.dog/pets" target="_blank" class="btn-outline">See All Adoptable Dogs →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-badge">Ready to Adopt?</div>
+    <h2>Apply to Adopt<br /><em>a Pet Today</em></h2>
+    <p>Starting your adoption journey takes just minutes. Fill out our application and we'll connect you with your coordinator within 1–2 business days.</p>
+    <div class="cta-buttons">
+      <a href="https://gofar.dog/adopt" target="_blank" class="btn-primary" style="font-size:16px; padding:16px 36px;">
+        Start Application →
+      </a>
+      <a href="mailto:info@gofar.dog" class="btn-secondary" style="font-size:15px;">
+        ✉️ Email Us First
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section class="newsletter-section">
+  <div class="newsletter-inner">
+    <div class="section-label">Stay Connected</div>
+    <h2 class="section-title">Stay in the Loop</h2>
+    <p>Get updates on new dogs available for adoption, rescue events, and how you can help our mission.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email address" />
+      <button type="submit" class="btn-primary">Sign Up</button>
+    </form>
+    <div class="newsletter-social">
+      <span>Or follow us on</span>
+      <a href="https://www.facebook.com/GoFar.dog" target="_blank">📘 Facebook</a>
+      <a href="https://www.instagram.com/gofar.dog" target="_blank">📸 Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-icon" style="margin-bottom:16px; display:inline-flex;">🐾</div>
+        <p>Guardians of Florida Animal Rescue, Inc. — saving lives one pup at a time through rescue, foster, and adoption across Southwest Florida.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/GoFar.dog" target="_blank" class="social-btn">📘</a>
+          <a href="https://www.instagram.com/gofar.dog" target="_blank" class="social-btn">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Organization</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Meet the Pack</a></li>
+          <li><a href="#">Testimonials</a></li>
+          <li><a href="#">Annual Report</a></li>
+          <li><a href="#">Partners</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Adopt</h4>
+        <ul class="footer-links">
+          <li><a href="#">Overview</a></li>
+          <li><a href="#">View Pets</a></li>
+          <li><a href="#">Application</a></li>
+          <li><a href="#">Foster</a></li>
+          <li><a href="#">Lost &amp; Found</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <span class="icon">📍</span>
+          <span>13931 Sophomore Lane<br />Fort Myers, FL 33912</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">📦</span>
+          <span>25926 Cockleshell Drive<br />Bonita Springs, FL 34135</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">✉️</span>
+          <span>info@gofar.dog</span>
+        </div>
+        <div class="footer-contact-item">
+          <span class="icon">📞</span>
+          <span>786-720-7479<br />630-650-1849</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <strong>Guardians of Florida Animal Rescue, Inc.</strong><br />
+        © 2022–2026 GOFAR. All rights reserved. DBA GOFAR.<br />
+        Registered Florida nonprofit · Solicitation of Contributions Act compliant.
+      </div>
+      <div class="footer-tax">
+        <strong style="color:rgba(255,255,255,.5)">501(c)(3) Tax-Exempt</strong><br />
+        Federal EIN: 87-0921342<br />
+        Donations are tax-deductible to the full extent of the law.
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
